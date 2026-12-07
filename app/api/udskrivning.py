@@ -28,7 +28,7 @@ def get_tandlaeger():
     [{"id": <Ydernr>, "value": <Praksisbetegnelse>}]
     """
 
-    page_url = "https://medcom.dk/standarder/ydere-lokationsnumre/tandlaeger-i-danmark"
+    page_url = "https://www.digitalsundheddanmark.dk/infrastruktur-og-sikkerhed/standarder/sundheds-it-standarder/ydere-og-lokationsnumre/tandlaeger-i-danmark/"
     headers = {"User-Agent": "Mozilla/5.0"}
 
     response = requests.get(page_url, headers=headers, timeout=10)
@@ -44,10 +44,9 @@ def get_tandlaeger():
     if not csv_link:
         return []
 
-    if csv_link.startswith("/"):
-        csv_link = "https://medcom.dk" + csv_link
+    csv_link = urllib.parse.urljoin(page_url, csv_link)
 
-    csv_response = requests.get(csv_link, timeout=10)
+    csv_response = requests.get(csv_link, headers=headers, timeout=10)
     csv_response.encoding = "latin1"
 
     df = pd.read_csv(StringIO(csv_response.text), sep=";")

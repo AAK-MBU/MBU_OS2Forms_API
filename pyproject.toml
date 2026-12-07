@@ -1,6 +1,6 @@
 [project]
 name = "mbu_os2forms_api"
-version = "0.0.2"
+version = "1.0.0"
 description = "API for OS2Forms integration"
 authors = [
     {name = "MBU", email = "rpa@mbu.aarhus.dk"}
